@@ -13,4 +13,4 @@ def shipping_cost(order_total: float, weight_kg: float) -> float:
         raise ValueError("weight must be non-negative")
     if order_total >= FREE_SHIPPING_FROM:
         return 0.0
-    return round(BASE_FEE + PER_KG, 2)
+    return round(BASE_FEE + PER_KG * weight_kg, 2)
